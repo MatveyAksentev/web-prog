@@ -4,233 +4,254 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Я — студент ВШЭ</title>
-
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <title>Обратная связь</title>
 
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .status {
-            color: #285487 !important;
-            font-weight: bold;
+        legend {
+            letter-spacing: 0.5px;
         }
 
-        figcaption {
-            font-style: italic;
+        summary {
+            font-size: 16px;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Я — студент ВШЭ</h1>
-        <p>Моя учёба, интересы и планы на будущее</p>
+        <h1>Обратная связь</h1>
+        <p>Общение, вопросы и совместные проекты</p>
     </header>
 
     <nav>
-        <a href="index.html" aria-current="page">Главная</a>
-        <a href="contact.html">Обратная связь</a>
-        <a href="#campus">Мой кампус</a>
+        <a href="index.html">Главная</a>
+        <a href="contact.html" aria-current="page">Обратная связь</a>
+        <a href="index.html#campus">Мой кампус</a>
     </nav>
 
     <main>
         <section>
-            <h2>Обо мне</h2>
-
-            <div class="intro">
-                <figure>
-                    <img src="miem.webp"
-                         alt="Холл учебного корпуса МИЭМ НИУ ВШЭ"
-                         width="450">
-
-                    <figcaption>
-                        Московский институт электроники и математики
-                        НИУ ВШЭ
-                    </figcaption>
-                </figure>
-
-                <article id="about">
-                    <h3>Моя студенческая жизнь</h3>
-
-                    <p>
-                        Я учусь в
-                        <abbr title="Национальный исследовательский университет
-                        «Высшая школа экономики»">НИУ ВШЭ</abbr>,
-                        в Московском институте электроники и математики
-                        (<strong>МИЭМ</strong>).
-                    </p>
-
-                    <p>
-                        Моё направление обучения —
-                        <b>Прикладная математика</b>.
-                        В процессе обучения я изучаю математические
-                        дисциплины и программирование.
-                    </p>
-
-                    <p>
-                        Мне интересно применять
-                        <em>теоретические знания на практике</em>,
-                        решать различные задачи и осваивать
-                        новые технологии.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <section>
-            <h2>Мои учебные интересы</h2>
+            <h2>Написать мне</h2>
 
             <p>
-                В университете меня особенно интересуют
-                следующие направления:
+                Если вы хотите обсудить учёбу, задать вопрос
+                или предложить совместный проект,
+                заполните форму обратной связи.
             </p>
 
-            <ul class="interests">
-                <li>Математический анализ</li>
-                <li>Численные методы</li>
-                <li>Анализ данных</li>
-                <li>Веб-программирование</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>Мои навыки</h2>
-
-            <table class="skills-table">
-                <caption>Навыки, которые я развиваю</caption>
-
-                <thead>
-                    <tr>
-                        <th>Направление</th>
-                        <th>Текущий этап</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Математика</td>
-                        <td>Решение прикладных задач</td>
-                    </tr>
-
-                    <tr>
-                        <td>Python</td>
-                        <td>Написание программ</td>
-                    </tr>
-
-                    <tr>
-                        <td>HTML</td>
-                        <td>Создание структуры веб-страниц</td>
-                    </tr>
-
-                    <tr>
-                        <td>CSS</td>
-                        <td>Изучение оформления сайтов</td>
-                    </tr>
-
-                    <tr>
-                        <td>JavaScript</td>
-                        <td>Знакомство с языком</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section>
-            <h2>Мои цели</h2>
-
-            <ol>
-                <li>Успешно освоить учебные дисциплины.</li>
-                <li>Развить навыки программирования.</li>
-                <li>Научиться создавать собственные веб-сайты.</li>
-                <li>Применять полученные знания на практике.</li>
-            </ol>
-
-            <blockquote>
-                «Не для школы, а для жизни мы учимся» —
-                девиз <strong>Высшей школы экономики</strong>.
-            </blockquote>
-        </section>
-
-        <section id="campus">
-            <h2>Мой кампус</h2>
-
-            <p>
-                Учебный корпус МИЭМ НИУ ВШЭ расположен
-                по адресу: Москва, Таллинская улица, дом 34.
+            <p style="color: #64748b; font-size: 14px;">
+                <em>Поля со звёздочкой обязательны для заполнения.</em>
             </p>
 
-            <div id="map" aria-label="Интерактивная карта МИЭМ"></div>
+            <form id="feedback-form"
+                  action="contact.html"
+                  method="get">
 
-            <p>
+                <fieldset>
+                    <legend>Информация о вас</legend>
+
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Введите имя"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Электронная почта *</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="example@mail.ru"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Курс обучения</label>
+
+                        <input type="number"
+                               id="course"
+                               name="course"
+                               min="1"
+                               max="6">
+                    </div>
+
+                    <div class="form-group">
+                        <p>Ваш статус:</p>
+
+                        <input type="radio"
+                               id="student"
+                               name="status"
+                               value="student"
+                               checked>
+
+                        <label for="student">Студент</label>
+
+                        <input type="radio"
+                               id="teacher"
+                               name="status"
+                               value="teacher">
+
+                        <label for="teacher">Преподаватель</label>
+
+                        <input type="radio"
+                               id="other"
+                               name="status"
+                               value="other">
+
+                        <label for="other">Другое</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Ваше сообщение</legend>
+
+                    <div class="form-group">
+                        <label for="topic">Тема обращения</label>
+
+                        <select id="topic" name="topic">
+                            <option value="study">
+                                Учёба
+                            </option>
+
+                            <option value="math">
+                                Математика
+                            </option>
+
+                            <option value="web">
+                                Веб-программирование
+                            </option>
+
+                            <option value="project">
+                                Совместный проект
+                            </option>
+
+                            <option value="website">
+                                Отзыв о сайте
+                            </option>
+
+                            <option value="other">
+                                Другое
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Текст сообщения *</label>
+
+                        <textarea id="message"
+                                  name="message"
+                                  rows="6"
+                                  cols="40"
+                                  placeholder="Напишите ваше сообщение"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Удобная дата для связи</label>
+
+                        <input type="date"
+                               id="date"
+                               name="date">
+                    </div>
+
+                    <div class="form-group">
+
+                        <input type="checkbox"
+                               id="reply"
+                               name="reply"
+                               value="yes">
+
+                        <label for="reply">
+                            Хотелось бы получить ответ
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="form-buttons">
+                    <button type="submit">Отправить</button>
+                    <button type="reset">Очистить форму</button>
+                </div>
+
+            </form>
+
+            <p id="form-result" role="status" hidden></p>
+
+            <p style="margin-top: 20px;">
                 <small>
-                    Используйте кнопки «+» и «−» для изменения
-                    масштаба карты. Нажмите на метку,
-                    чтобы посмотреть информацию о кампусе.
+                    Форма является демонстрационной.
+                    Сообщения не доставляются получателю.
+                    Используйте только тестовые данные.
                 </small>
             </p>
-
-            <a href="https://www.openstreetmap.org/search?query=Москва%2C%20Таллинская%20улица%2034"
-               target="_blank" rel="noopener noreferrer">
-                Открыть большую карту
-            </a>
         </section>
 
         <aside>
-            <h2>Полезные ресурсы</h2>
+            <h2>Информация об университете</h2>
 
-            <ul>
-                <li>
-                    <a href="https://www.hse.ru/"
-                       target="_blank" rel="noopener noreferrer">
-                        Официальный сайт НИУ ВШЭ
-                    </a>
-                </li>
+            <dl>
+                <dt><strong>Университет</strong></dt>
+                <dd>НИУ «Высшая школа экономики»</dd>
 
-                <li>
+                <dt><strong>Институт</strong></dt>
+                <dd>Московский институт электроники и математики</dd>
+
+                <dt><strong>Адрес</strong></dt>
+                <dd>г. Москва, Таллинская улица, дом 34</dd>
+
+                <dt><strong>Официальный сайт</strong></dt>
+
+                <dd>
                     <a href="https://miem.hse.ru/"
                        target="_blank" rel="noopener noreferrer">
-                        Сайт МИЭМ
+                        miem.hse.ru
                     </a>
-                </li>
-
-                <li>
-                    <a href="https://edu.hse.ru/"
-                       target="_blank" rel="noopener noreferrer">
-                        Образовательная платформа SmartLMS
-                    </a>
-                </li>
-
-                <li>
-                    <a href="https://github.com/"
-                       target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-                </li>
-            </ul>
+                </dd>
+            </dl>
         </aside>
 
-        <hr>
+        <section>
+            <h2>Частые вопросы</h2>
 
-        <p style="text-align: right; margin-bottom: 5px;">
-            <span class="status">Статус проекта:</span>
-            HTML, CSS и JavaScript
-        </p>
+            <details>
+                <summary>Для чего создан этот сайт?</summary>
 
-        <p style="text-align: right; margin-top: 0;">
-            <small>
-                Последнее обновление:
-                <time datetime="2026-12-11">
-                    11 декабря 2026 года
-                </time>
-            </small>
-        </p>
+                <p>
+                    Сайт создан в рамках изучения дисциплины
+                    «Веб-программирование».
+                </p>
+            </details>
+
+            <details>
+                <summary>Можно ли предложить совместный проект?</summary>
+
+                <p>
+                    Да, для этого можно выбрать соответствующую
+                    тему в форме обратной связи.
+                </p>
+            </details>
+
+            <details>
+                <summary>Какие технологии используются на сайте?</summary>
+
+                <p>
+                    HTML задаёт структуру сайта,
+                    CSS отвечает за оформление,
+                    а JavaScript — за интерактивность.
+                </p>
+            </details>
+        </section>
     </main>
 
     <footer>
         <p>&copy; 2026. Персональный сайт студента НИУ ВШЭ.</p>
-        <a href="contact.html">Связаться со мной</a>
+        <a href="index.html">Вернуться на главную</a>
     </footer>
 
     <!-- Виртуальный чат -->
@@ -286,8 +307,6 @@
 
         </section>
     </div>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script src="script.js"></script>
 
