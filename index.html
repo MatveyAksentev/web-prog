@@ -5,6 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Я — студент ВШЭ</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .status {
+            color: #285487 !important;
+            font-weight: bold;
+        }
+
+        figcaption {
+            font-style: italic;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,8 +30,9 @@
     </header>
 
     <nav>
-        <a href="index.html">Главная</a>
+        <a href="index.html" aria-current="page">Главная</a>
         <a href="contact.html">Обратная связь</a>
+        <a href="#campus">Мой кампус</a>
     </nav>
 
     <main>
@@ -49,8 +66,7 @@
                         Моё направление обучения —
                         <b>Прикладная математика</b>.
                         В процессе обучения я изучаю математические
-                        дисциплины, программирование и современные
-                        информационные технологии.
+                        дисциплины и программирование.
                     </p>
 
                     <p>
@@ -74,9 +90,8 @@
             <ul class="interests">
                 <li>Математический анализ</li>
                 <li>Численные методы</li>
-                <li>Программирование</li>
                 <li>Анализ данных</li>
-                <li>Веб-разработка</li>
+                <li>Веб-программирование</li>
             </ul>
         </section>
 
@@ -133,10 +148,33 @@
             </ol>
 
             <blockquote>
-                Учёба — это не только получение знаний,
-                но и возможность научиться самостоятельно
-                решать новые задачи.
+                «Не для школы, а для жизни мы учимся» —
+                девиз <strong>Высшей школы экономики</strong>.
             </blockquote>
+        </section>
+
+        <section id="campus">
+            <h2>Мой кампус</h2>
+
+            <p>
+                Учебный корпус МИЭМ НИУ ВШЭ расположен
+                по адресу: Москва, Таллинская улица, дом 34.
+            </p>
+
+            <div id="map" aria-label="Интерактивная карта МИЭМ"></div>
+
+            <p>
+                <small>
+                    Используйте кнопки «+» и «−» для изменения
+                    масштаба карты. Нажмите на метку,
+                    чтобы посмотреть информацию о кампусе.
+                </small>
+            </p>
+
+            <a href="https://www.openstreetmap.org/search?query=Москва%2C%20Таллинская%20улица%2034"
+               target="_blank" rel="noopener noreferrer">
+                Открыть большую карту
+            </a>
         </section>
 
         <aside>
@@ -175,16 +213,16 @@
 
         <hr>
 
-        <p>
+        <p style="text-align: right; margin-bottom: 5px;">
             <span class="status">Статус проекта:</span>
-            в процессе разработки.
+            HTML, CSS и JavaScript
         </p>
 
-        <p>
+        <p style="text-align: right; margin-top: 0;">
             <small>
                 Последнее обновление:
-                <time datetime="2026-12-10">
-                    10 декабря 2026 года
+                <time datetime="2026-12-11">
+                    11 декабря 2026 года
                 </time>
             </small>
         </p>
@@ -194,6 +232,64 @@
         <p>&copy; 2026. Персональный сайт студента НИУ ВШЭ.</p>
         <a href="contact.html">Связаться со мной</a>
     </footer>
+
+    <!-- Виртуальный чат -->
+
+    <div class="chat-widget">
+
+        <button id="chat-toggle"
+                type="button"
+                aria-controls="chat-panel"
+                aria-expanded="false">
+            Чат со студентом
+        </button>
+
+        <section id="chat-panel" hidden>
+
+            <p class="chat-note">
+                Демонстрационный чат.
+                Сообщения никуда не отправляются.
+            </p>
+
+            <div id="chat-messages"
+                 role="log"
+                 aria-label="Сообщения чата">
+
+                <p class="chat-msg bot">
+                    Привет! Спроси меня об учёбе,
+                    МИЭМ или веб-программировании.
+                </p>
+            </div>
+
+            <form id="chat-form">
+
+                <input type="text"
+                       id="chat-input"
+                       aria-label="Сообщение"
+                       placeholder="Напиши сообщение..."
+                       autocomplete="off"
+                       required>
+
+                <button type="submit" id="chat-send">
+                    Отправить
+                </button>
+
+            </form>
+
+            <button type="button" id="chat-voice">
+                🎤 Записать голосовое
+            </button>
+
+            <p id="voice-status"
+               role="status"
+               class="chat-note"></p>
+
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
